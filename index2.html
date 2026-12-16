@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nenya Figür - 3D Baskı Figür & Masaüstü Süsleri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --surface: #13161e;
+      --surface-2: #181c26;
+      --border: #252a38;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --gold: #d4b24c;
+      --gold-bright: #e6c665;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ================= AÇILIŞ EKRANI ================= */
+    #splashScreen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: radial-gradient(circle at 50% 35%, #191e2b 0%, #0c0e13 75%);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    #splashScreen.hide {
+      opacity: 0;
+      transform: scale(0.98);
+      pointer-events: none;
+    }
+    .splash-logo-wrap {
+      margin-bottom: 1.25rem;
+      filter: drop-shadow(0 10px 28px rgba(212, 178, 76, 0.25));
+    }
+    .splash-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      letter-spacing: 4px;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+    .splash-sub {
+      font-size: 0.78rem;
+      letter-spacing: 3.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .splash-guarantee {
+      background: rgba(24, 28, 38, 0.85);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      max-width: 460px;
+      margin-bottom: 2.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .splash-guarantee svg {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .btn-enter {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #0c0e13;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 1rem 2.6rem;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(212, 178, 76, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-enter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(212, 178, 76, 0.4);
+    }
+    .btn-enter:active { transform: scale(0.98); }
+
+    /* ================= ANA MAĞAZA EKRANI ================= */
+    #mainStore {
+      display: none;
+      animation: fadeInStore 0.5s ease forwards;
+    }
+    @keyframes fadeInStore {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Üst Duyuru Bandı */
+    .top-bar {
+      background: #141822;
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .top-bar .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+      flex-shrink: 0;
+    }
+    .top-bar strong { color: var(--gold); font-weight: 600; }
+
+    /* Header & En Başta Arama Çubuğu */
+    header {
+      background: rgba(12, 14, 19, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .search-box {
+      position: relative;
+      width: 100%;
+      margin-bottom: 0.9rem;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1rem 0.8rem 2.7rem;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-box input:focus { border-color: var(--gold); }
+    .search-box svg {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      width: 18px;
+      height: 18px;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .brand-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .cart-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .cart-badge {
+      background: var(--gold);
+      color: #0c0e13;
+      font-weight: 700;
+      font-size: 0.75rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      text-align: center;
+      padding: 2.75rem 1.25rem 2.25rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      margin-bottom: 1.4rem;
+    }
+    .pill span { color: var(--gold); }
+    .hero h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 6vw, 2.55rem);
+      line-height: 1.25;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .hero h2 .highlight { color: var(--gold); }
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 540px;
+      margin: 0 auto 1.9rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
+      color: #0c0e13;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.95rem 1.5rem;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      box-shadow: 0 6px 24px rgba(212, 178, 76, 0.25);
+    }
+    .btn-dark {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.9rem 1.5rem;
+      border-radius: 14px;
+      font-size: 0.95rem;
+    }
+
+    /* Ürün Vitrini */
+    .catalog {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .catalog-header h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #161a24;
+    }
+    .card-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-tag {
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .btn-buy {
+      background: var(--gold);
+      color: #0c0e13;
+      text-decoration: none;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. AÇILIŞ EKRANI -->
+  <section id="splashScreen">
+    <div class="splash-logo-wrap">
+      <!-- Nenya Figür Özel SVG Logo -->
+      <svg width="116" height="116" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F6E299"/>
+            <stop offset="50%" stop-color="#D4B24C"/>
+            <stop offset="100%" stop-color="#9B7A24"/>
+          </linearGradient>
+        </defs>
+        <!-- Dış Halka (Nenya Yüzük Motifi) -->
+        <circle cx="60" cy="62" r="46" stroke="url(#goldGrad)" stroke-width="3.5"/>
+        <circle cx="60" cy="62" r="39" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+        <!-- Üst Taç / Elmas Yıldız -->
+        <path d="M60 6L65 16L75 21L65 26L60 36L55 26L45 21L55 16L60 6Z" fill="url(#goldGrad)"/>
+        <!-- Geometrik 3D Altıgen Çerçeve -->
+        <polygon points="60,34 84,48 84,76 60,90 36,76 36,48" stroke="url(#goldGrad)" stroke-width="1.5" fill="rgba(212,178,76,0.06)"/>
+        <!-- Stilize N Harfi -->
+        <path d="M47 76V48L73 76V48" stroke="url(#goldGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h1 class="splash-title">NENYA FİGÜR</h1>
+    <div class="splash-sub">3D Baskı &amp; Koleksiyon Atölyesi</div>
+
+    <div class="splash-guarantee">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+      <span>Nenya Figür Güvencesi ile tüm Türkiye'ye özenli kargo</span>
+    </div>
+
+    <button class="btn-enter" onclick="openStore()">Koleksiyonu Gör</button>
+  </section>
+
+  <!-- 2. ANA MAĞAZA VİTRİNİ -->
+  <div id="mainStore">
+
+    <div class="top-bar">
+      <span class="dot"></span>
+      <span>Tüm Türkiye'ye Güvenli Paketleme • <strong>Shopier</strong> Güvencesi ile Alışveriş İmkanı</span>
+    </div>
+
+    <header>
+      <div class="header-inner">
+        <!-- EN BAŞTA ARAMA ÇUBUĞU -->
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Karakter, anime veya figür ara..." onkeyup="filterProducts()">
+        </div>
+
+        <div class="nav-row">
+          <a onclick="backToSplash()" class="brand">
+            <!-- Küçük Header SVG Logo -->
+            <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="62" r="46" stroke="#D4B24C" stroke-width="5"/>
+              <path d="M60 6L65 16L75 21L65 26L60 36L55 26L45 21L55 16L60 6Z" fill="#D4B24C"/>
+              <path d="M47 76V48L73 76V48" stroke="#D4B24C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="brand-text">
+              <h1>NENYA FİGÜR</h1>
+              <span>3D BASKI &amp; DEKOR</span>
+            </div>
+          </a>
+          <a href="#vitrin" class="cart-btn">
+            <span>Vitrin</span>
+            <span class="cart-badge">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="pill"><span>★</span> Anime, Oyun ve Film Evrenlerinden Seçkiler</div>
+      <h2>EFSANELERİN SOMUT HALİ: <span class="highlight">MASANI</span> TAÇLANDIR</h2>
+      <p>Bütçe dostu fiyatlarla sevdiğiniz karakterlerin 3D baskı figürleri ve masaüstü süsleri <strong>Nenya Figür</strong> güvencesiyle rafınızdaki yerini almaya hazır.</p>
+      <div class="hero-actions">
+        <a href="#vitrin" class="btn-gold">Koleksiyonu Keşfet</a>
+        <a href="https://www.instagram.com/nenyafigur" target="_blank" rel="noopener" class="btn-dark">Özel 3D Baskı / Sipariş Sor</a>
+      </div>
+    </section>
+
+    <main class="catalog" id="vitrin">
+      <div class="catalog-header">
+        <h3>Vitrin Ürünleri</h3>
+        <span style="font-size: 0.8rem; color: var(--muted);">Shopier ile Güvenli Alışveriş</span>
+      </div>
+
+      <div class="grid" id="productGrid">
+
+        <!-- 1. ÜRÜN -->
+        <article class="card" data-name="3d baskı karakter figürü anime masaüstü">
+          <img src="https://placehold.co/600x600/181c26/d4b24c?text=Nenya+Figur+1" alt="3D Baskı Karakter Figürü">
+          <div class="card-body">
+            <span class="card-tag">3D Baskı Figür</span>
+            <h4 class="card-title">Karakter Masaüstü Figürü</h4>
+            <p class="card-desc">Bütçe dostu, hafif ve dayanıklı 3D baskı dekoratif figür. 15 cm.</p>
+            <div class="card-footer">
+              <span class="price">250 TL</span>
+              <a href="https://www.shopier.com" target="_blank" rel="noopener" class="btn-buy">Shopier'den Al</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. ÜRÜN -->
+        <article class="card" data-name="mini büst orta dünya fantastik">
+          <img src="https://placehold.co/600x600/181c26/d4b24c?text=Nenya+Figur+2" alt="Masaüstü Mini Büst">
+          <div class="card-body">
+            <span class="card-tag">Masaüstü Süsü</span>
+            <h4 class="card-title">Fantastik Seri Mini Büst</h4>
+            <p class="card-desc">Çalışma masanıza ve kitaplığınıza uygun fiyatlı şık dokunuş. 12 cm.</p>
+            <div class="card-footer">
+              <span class="price">200 TL</span>
+              <a href="https://www.shopier.com" target="_blank" rel="noopener" class="btn-buy">Shopier'den Al</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. ÜRÜN -->
+        <article class="card" data-name="hediyelik figür seti oyun karakteri">
+          <img src="https://placehold.co/600x600/181c26/d4b24c?text=Nenya+Figur+3" alt="Hediyelik Figür Seti">
+          <div class="card-body">
+            <span class="card-tag">Hediyelik</span>
+            <h4 class="card-title">Dekoratif Figür Seti</h4>
+            <p class="card-desc">Sevdiklerinize hediye edebileceğiniz uygun fiyatlı 3D baskı model. 18 cm.</p>
+            <div class="card-footer">
+              <span class="price">350 TL</span>
+              <a href="https://www.shopier.com" target="_blank" rel="noopener" class="btn-buy">Shopier'den Al</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div id="noResults" class="no-results">
+        Aradığınız kritere uygun ürün bulunamadı. Farklı bir kelime deneyebilirsiniz.
+      </div>
+    </main>
+
+    <footer>
+      <p>© 2026 Nenya Figür — Güvenli Ödeme: Shopier | Instagram: <a href="https://www.instagram.com/nenyafigur" target="_blank" rel="noopener">@nenyafigur</a></p>
+    </footer>
+
+  </div>
+
+  <script>
+    function openStore() {
+      const splash = document.getElementById('splashScreen');
+      const store = document.getElementById('mainStore');
+      splash.classList.add('hide');
+      setTimeout(() => {
+        splash.style.display = 'none';
+        store.style.display = 'block';
+        window.scrollTo(0, 0);
+      }, 380);
+    }
+
+    function backToSplash() {
+      const splash = document.getElementById('splashScreen');
+      const store = document.getElementById('mainStore');
+      store.style.display = 'none';
+      splash.style.display = 'flex';
+      setTimeout(() => splash.classList.remove('hide'), 20);
+    }
+
+    function filterProducts() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll('#productGrid .card').forEach(card => {
+        const text = (card.innerText + ' ' + card.dataset.name).toLowerCase();
+        const match = text.includes(q);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) visibleCount++;
+      });
+      document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>
