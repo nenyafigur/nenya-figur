@@ -430,11 +430,19 @@
       color: #d1d5db;
     }
     .specs-content.show { display: block; }
+    .specs-content h5 {
+      color: var(--gold);
+      font-size: 0.92rem;
+      margin-top: 0.85rem;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+    .specs-content h5:first-child { margin-top: 0; }
     .specs-content ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.45rem;
     }
     .specs-content li strong { color: var(--gold); }
 
@@ -454,37 +462,32 @@
     .price-details {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.3rem;
     }
     .discount-row {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
     }
     .old-price {
       color: var(--muted);
       text-decoration: line-through;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
     .discount-badge {
       background: rgba(34, 197, 94, 0.16);
       color: #4ade80;
       border: 1px solid rgba(74, 222, 128, 0.35);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.18rem 0.55rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 6px;
     }
-    .discount-note {
-      font-size: 0.8rem;
-      color: #9ca3af;
-    }
     .current-price {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--gold);
-      margin-top: 0.15rem;
     }
     .btn-buy {
       background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 100%);
@@ -584,7 +587,7 @@
           </a>
           <a href="#vitrin" class="cart-btn">
             <span>Vitrin</span>
-            <span class="cart-badge">1</span>
+            <span class="cart-badge">2</span>
           </a>
         </div>
       </div>
@@ -608,10 +611,9 @@
 
       <div class="grid" id="productGrid">
 
-        <!-- 1. ÜRÜN: DISNEY - UP -->
-        <article class="card" data-name="disney up yukarı bak ellie carl fredericksen figür cennet şelaleleri">
+        <!-- 1. ÜRÜN: DISNEY - UP (KLASİK) -->
+        <article class="card" data-name="disney up yukarı bak ellie carl fredericksen figür cennet şelaleleri pla">
           
-          <!-- Sayfaya Girince Otomatik Görünen 4 Fotoğraflı Galeri -->
           <div class="gallery-main">
             <img id="mainPhoto1" src="IMG_4435.png" alt="Disney - UP (Yukarı Bak) Ellie & Carl Fredericksen Figür">
           </div>
@@ -625,10 +627,8 @@
           <div class="card-body">
             <span class="card-tag">El Boyaması Özel Koleksiyon</span>
             
-            <!-- Büyük Altın Başlık -->
             <h4 class="card-title-gold">Disney - UP (Yukarı Bak) Ellie &amp; Carl Fredericksen Figür</h4>
 
-            <!-- Film Repliği -->
             <blockquote class="quote-box">
               "Aslında Amerika gibi ama güneyde,<br>
               Bir gün nerede yaşayacağım biliyor musun?<br>
@@ -637,7 +637,6 @@
               Var ya biliyor musun, bunu bir kütüphane kitabından yırttım."
             </blockquote>
 
-            <!-- Tıklanınca Açılan Ürün Bilgisi Kısmı -->
             <button type="button" class="specs-toggle" onclick="toggleSpecs(this)">
               <span>Ürün Bilgileri &amp; Ölçüler</span>
               <span class="icon">▼</span>
@@ -652,15 +651,81 @@
               </ul>
             </div>
 
-            <!-- %15 İndirimli Fiyat Alanı -->
             <div class="price-box">
               <div class="price-details">
                 <div class="discount-row">
                   <span class="old-price">1.765₺</span>
                   <span class="discount-badge">%15 İNDİRİM</span>
                 </div>
-                <span class="discount-note">1.765₺'den 265₺ (%15) indirim uygulanarak 1.500₺'ye düştü</span>
                 <div class="current-price">Fiyat: 1.500₺</div>
+              </div>
+              <a href="https://www.shopier.com" target="_blank" rel="noopener" class="btn-buy">Shopier'den Satın Al</a>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- 2. ÜRÜN: DISNEY - UP (REÇİNE - KÜÇÜK BOY) -->
+        <article class="card" data-name="disney up yukarı bak ellie carl fredericksen figür reçine küçük boy small size gelin damat">
+          
+          <div class="gallery-main">
+            <img id="mainPhoto2" src="C09181BC-501D-44AD-B0B6-6C29F006CFAD.jpeg" alt="Disney - UP (Yukarı Bak) Ellie & Carl Fredericksen Reçine Figür">
+          </div>
+          <div class="gallery-thumbs">
+            <img src="C09181BC-501D-44AD-B0B6-6C29F006CFAD.jpeg" class="active" onclick="changePhoto('mainPhoto2', this)" alt="Açı 1">
+            <img src="B6EFFD9C-5D78-43FC-BE44-DA5508081B8B.jpeg" onclick="changePhoto('mainPhoto2', this)" alt="Açı 2">
+            <img src="8BC1F96A-5172-4687-80AB-8CDFAF763713.jpeg" onclick="changePhoto('mainPhoto2', this)" alt="Açı 3">
+            <img src="51ACCD9F-0BDB-48FA-8292-F2133291130F.jpeg" onclick="changePhoto('mainPhoto2', this)" alt="Açı 4">
+            <img src="1580F057-C9FD-4EC9-95F0-4BD89BF996AB.jpeg" onclick="changePhoto('mainPhoto2', this)" alt="Açı 5">
+            <img src="09151A7F-BB1C-4548-A3B6-FE9D74D10A16.jpeg" onclick="changePhoto('mainPhoto2', this)" alt="Açı 6">
+            <img src="07AF34DB-8B7E-4915-90CF-4EB66904F39B.jpeg" onclick="changePhoto('mainPhoto2', this)" alt="Açı 7">
+          </div>
+
+          <div class="card-body">
+            <span class="card-tag">El Yapımı Reçine Koleksiyon</span>
+            
+            <h4 class="card-title-gold">Disney - UP (Yukarı Bak) Ellie &amp; Carl Fredericksen Figür (Reçine)</h4>
+
+            <blockquote class="quote-box">
+              "Aslında Amerika gibi ama güneyde,<br>
+              Bir gün nerede yaşayacağım biliyor musun?<br>
+              Cennet Şelalelerinde,<br>
+              Zamanda kaybolmuş bir yer.<br>
+              Var ya biliyor musun, bunu bir kütüphane kitabından yırttım."
+            </blockquote>
+
+            <button type="button" class="specs-toggle" onclick="toggleSpecs(this)">
+              <span>Ürün Bilgileri &amp; Ölçüler</span>
+              <span class="icon">▼</span>
+            </button>
+            <div class="specs-content">
+              <h5>Küçük Boy (Small Size)</h5>
+              <ul>
+                <li>• <strong>Yükseklik:</strong> 10 cm</li>
+                <li>• <strong>Taban Ölçüsü:</strong> 9,5 cm x 7 cm</li>
+                <li>• <strong>Not:</strong> El yapımı üretim olduğu için ölçülerde küçük farklılıklar olabilir.</li>
+              </ul>
+              <h5>Malzeme &amp; Üretim</h5>
+              <ul>
+                <li>• <strong>Malzeme:</strong> Reçine</li>
+                <li>• <strong>Üretim:</strong> El yapımı</li>
+                <li>• <strong>Yüzey:</strong> Detaylı boya ve pürüzsüz kaplama.</li>
+              </ul>
+              <h5>Önemli Bilgiler</h5>
+              <ul>
+                <li>• Dekoratif amaçlıdır, oyuncak değildir.</li>
+                <li>• El işçiliği nedeniyle renk ve detaylarda küçük farklılıklar görülebilir.</li>
+                <li>• Güvenli kargo için özenle paketlenir.</li>
+              </ul>
+            </div>
+
+            <div class="price-box">
+              <div class="price-details">
+                <div class="discount-row">
+                  <span class="old-price">2.100₺</span>
+                  <span class="discount-badge">%15 İNDİRİM</span>
+                </div>
+                <div class="current-price">Fiyat: 1.780₺</div>
               </div>
               <a href="https://www.shopier.com" target="_blank" rel="noopener" class="btn-buy">Shopier'den Satın Al</a>
             </div>
